@@ -28,3 +28,6 @@ export const BALANCE: Balance = {
   },
   starThresholds: [150, 350, 600],
 };
+
+// The world moves the dev, not the core: px/s before the coffee multiplier.
+export const PLAYER_SPEED = 90;
