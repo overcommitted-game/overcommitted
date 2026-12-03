@@ -15,12 +15,26 @@ export function createPlayer(scene: Scene, x: number, y: number) {
 
   const { W, A, S, D, E } = Input.Keyboard.KeyCodes;
   const keys = { up: keyboard.addKey(W), left: keyboard.addKey(A), down: keyboard.addKey(S), right: keyboard.addKey(D) };
+  const action = keyboard.addKey(E);
+  // Phaser's JustDown misses a tap shorter than one frame (key up clears it), so remember every press.
+  let tapped = false;
+  action.on('down', () => {
+    tapped = true;
+  });
   const held = scene.add.text(x, y, '', { fontSize: '10px' }).setOrigin(0.5, 1);
   const coffee = scene.add.text(x, y, ICONS.coffee, { fontSize: '7px' }).setOrigin(0, 1).setVisible(false);
 
   return {
     sprite,
-    action: keyboard.addKey(E),
+    /** True once per press of E since the last call. */
+    takeTap(): boolean {
+      const wasTapped = tapped;
+      tapped = false;
+      return wasTapped;
+    },
+    isActing(): boolean {
+      return action.isDown;
+    },
     move(speedMultiplier: number): void {
       const dx = Number(keys.right.isDown) - Number(keys.left.isDown);
       const dy = Number(keys.down.isDown) - Number(keys.up.isDown);
