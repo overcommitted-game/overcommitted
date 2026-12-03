@@ -1,8 +1,10 @@
-import { Input, Physics, type Scene } from 'phaser';
+import { Input, Physics, Scenes, type Scene } from 'phaser';
+import type { Arrow } from '../core/types';
 import { PLAYER_SPEED } from '../data/balance';
 import { ICONS } from '../data/icons';
+import { keyInput } from './keys';
 
-/** The dev: a placeholder rectangle with an arcade body, moved with WASD, acting with E. */
+/** The dev: a placeholder rectangle with an arcade body, moved with WASD, acting with E, typing arrows. */
 export function createPlayer(scene: Scene, x: number, y: number) {
   const sprite = scene.add.rectangle(x, y, 10, 12, 0xf2c14e);
   scene.physics.add.existing(sprite);
@@ -13,14 +15,26 @@ export function createPlayer(scene: Scene, x: number, y: number) {
   }
   body.setCollideWorldBounds(true);
 
+  // Phaser keys are for what is held (moving, working); presses come straight from the DOM, below.
   const { W, A, S, D, E } = Input.Keyboard.KeyCodes;
   const keys = { up: keyboard.addKey(W), left: keyboard.addKey(A), down: keyboard.addKey(S), right: keyboard.addKey(D) };
   const action = keyboard.addKey(E);
-  // Phaser's JustDown misses a tap shorter than one frame (key up clears it), so remember every press.
+
+  // Phaser drops a press shorter than one frame (JustDown) and replays its queued key events when
+  // several land in one frame (a fast arrow counts twice). The DOM keydown sees each press once, in order.
   let tapped = false;
-  action.on('down', () => {
-    tapped = true;
-  });
+  const arrows: Arrow[] = [];
+  const onKeyDown = (event: KeyboardEvent) => {
+    const input = keyInput(event);
+    if (input === 'tap') tapped = true;
+    else if (input !== null) arrows.push(input);
+  };
+  window.addEventListener('keydown', onKeyDown);
+  const stopListening = () => {
+    window.removeEventListener('keydown', onKeyDown);
+  };
+  scene.events.once(Scenes.Events.SHUTDOWN, stopListening);
+  scene.events.once(Scenes.Events.DESTROY, stopListening);
   const held = scene.add.text(x, y, '', { fontSize: '10px' }).setOrigin(0.5, 1);
   const coffee = scene.add.text(x, y, ICONS.coffee, { fontSize: '7px' }).setOrigin(0, 1).setVisible(false);
 
@@ -34,6 +48,10 @@ export function createPlayer(scene: Scene, x: number, y: number) {
     },
     isActing(): boolean {
       return action.isDown;
+    },
+    /** The arrows pressed since the last call, oldest first. */
+    takeArrows(): Arrow[] {
+      return arrows.splice(0);
     },
     move(speedMultiplier: number): void {
       const dx = Number(keys.right.isDown) - Number(keys.left.isDown);

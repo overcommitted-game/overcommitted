@@ -5,6 +5,7 @@ import { BALANCE } from '../../data/balance';
 import { ICONS } from '../../data/icons';
 import { RECIPES } from '../../data/recipes';
 import { TEXTS } from '../../data/texts';
+import { createArrowPrompt } from '../arrowPrompt';
 import { EventBus } from '../EventBus';
 import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
@@ -26,6 +27,7 @@ export class Office extends Scene {
   private round: Round | null = null;
   private player: ReturnType<typeof createPlayer> | null = null;
   private views: ReturnType<typeof createStationViews> | null = null;
+  private prompt: ReturnType<typeof createArrowPrompt> | null = null;
   private stations: Array<{ id: string; x: number; y: number; w: number; h: number; view: GameObjects.Rectangle }> = [];
 
   constructor() {
@@ -60,7 +62,8 @@ export class Office extends Scene {
       this.player.sprite,
       this.stations.map((s) => s.view),
     );
-    // Arrows are for emergencies (T9): neither they nor space may scroll the page.
+    this.prompt = createArrowPrompt(this);
+    // Arrows type the emergency sequences: neither they nor space may scroll the page.
     this.input.keyboard?.addCapture('UP,DOWN,LEFT,RIGHT,SPACE');
 
     EventBus.emit('current-scene-ready', this);
@@ -74,22 +77,35 @@ export class Office extends Scene {
   }
 
   override update(_time: number, delta: number): void {
-    const { round, player, views } = this;
-    if (player === null || views === null) return;
+    const { round, player, views, prompt } = this;
+    if (player === null || views === null || prompt === null) return;
     player.move(round === null ? 1 : round.snapshot().speedMultiplier);
     const stationId = findStationInRange(player.sprite, this.stations, INTERACT_RANGE_PX);
     for (const s of this.stations) s.view.isStroked = s.id === stationId;
     // Taken every frame, so a tap away from a station (or before the round) is not replayed later.
     const tapped = player.takeTap();
+    const arrows = player.takeArrows();
     // Without a round, E does nothing.
     if (round === null) return;
 
     if (stationId !== null && tapped) round.interact(stationId);
     if (stationId !== null && player.isActing()) round.work(stationId, delta);
+    for (const arrow of arrows) {
+      if (stationId !== null && round.inputArrow(stationId, arrow) === 'reset') prompt.flashError();
+    }
     round.update(delta);
 
     const snapshot = round.snapshot();
     views.render(snapshot);
     player.render(snapshot.held === null ? null : ICONS[snapshot.held.type], snapshot.speedMultiplier > 1);
+
+    // The sequence shows only while the dev is next to the incident; once resolved, it is gone.
+    const near = this.stations.find((s) => s.id === stationId);
+    const incident = snapshot.stations.find((s) => s.id === stationId)?.incident ?? null;
+    if (near !== undefined && incident !== null) {
+      prompt.show(near.x + near.w / 2, near.y + near.h / 2, incident.sequence, incident.typed);
+    } else {
+      prompt.hide();
+    }
   }
 }
