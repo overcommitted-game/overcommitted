@@ -1,4 +1,4 @@
-import { Input, Scene, type GameObjects } from 'phaser';
+import { Scene, type GameObjects } from 'phaser';
 import { createRound, type Round } from '../../core/round';
 import type { StationType } from '../../core/types';
 import { BALANCE } from '../../data/balance';
@@ -79,12 +79,13 @@ export class Office extends Scene {
     player.move(round === null ? 1 : round.snapshot().speedMultiplier);
     const stationId = findStationInRange(player.sprite, this.stations, INTERACT_RANGE_PX);
     for (const s of this.stations) s.view.isStroked = s.id === stationId;
+    // Taken every frame, so a tap away from a station (or before the round) is not replayed later.
+    const tapped = player.takeTap();
     // Without a round, E does nothing.
     if (round === null) return;
 
-    // shortcut: a tap shorter than one frame is lost (Phaser clears JustDown on key up); listen to the key's 'down' event if taps go missing.
-    if (stationId !== null && Input.Keyboard.JustDown(player.action)) round.interact(stationId);
-    if (stationId !== null && player.action.isDown) round.work(stationId, delta);
+    if (stationId !== null && tapped) round.interact(stationId);
+    if (stationId !== null && player.isActing()) round.work(stationId, delta);
     round.update(delta);
 
     const snapshot = round.snapshot();
