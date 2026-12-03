@@ -1,5 +1,7 @@
-import type { StationView } from '../core/types';
+import type { Scene } from 'phaser';
+import type { GameSnapshot, StationView } from '../core/types';
 import { ICONS } from '../data/icons';
+import { TEXTS } from '../data/texts';
 
 /** What a station shows on top: a progress bar, the ready sign, the icon of its item. */
 export function stationOverlay(view: StationView): { bar: number | null; ready: boolean; icon: string | null } {
@@ -8,5 +10,43 @@ export function stationOverlay(view: StationView): { bar: number | null; ready: 
     bar: agent?.state === 'working' ? agent.progress : workProgress,
     ready: agent?.state === 'ready',
     icon: item === null ? null : ICONS[item.type],
+  };
+}
+
+const BLINK_MS = 300;
+
+/** Draws each station's overlay above its rectangle (in px). Placeholders until the art (T13). */
+export function createStationViews(scene: Scene, rects: Array<{ id: string; x: number; y: number; w: number; h: number }>) {
+  const views = new Map(
+    rects.map(({ id, x, y, w }) => {
+      const center = x + w / 2;
+      return [
+        id,
+        {
+          barBack: scene.add.rectangle(x, y - 5, w, 3, 0x1d1d2b).setOrigin(0).setVisible(false),
+          bar: scene.add.rectangle(x, y - 5, w, 3, 0x7ed957).setOrigin(0).setVisible(false),
+          ready: scene.add
+            .text(center, y - 4, TEXTS.agentReady, { fontFamily: 'monospace', fontSize: '8px', color: '#ffd23f' })
+            .setOrigin(0.5)
+            .setVisible(false),
+          icon: scene.add.text(center, y - 9, '', { fontSize: '10px' }).setOrigin(0.5, 1),
+        },
+      ];
+    }),
+  );
+
+  return {
+    render(snapshot: GameSnapshot): void {
+      const blinkOn = Math.floor(scene.time.now / BLINK_MS) % 2 === 0;
+      for (const station of snapshot.stations) {
+        const view = views.get(station.id);
+        if (view === undefined) continue;
+        const { bar, ready, icon } = stationOverlay(station);
+        view.barBack.setVisible(bar !== null);
+        view.bar.setVisible(bar !== null).setScale(bar ?? 0, 1);
+        view.ready.setVisible(ready && blinkOn);
+        view.icon.setText(icon ?? '');
+      }
+    },
   };
 }
