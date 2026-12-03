@@ -7,6 +7,7 @@ export const TEXTS: {
   controls: string[];
   startButton: string;
   replayButton: string;
+  agentReady: string;
   stations: Record<StationType, string>;
   items: Record<ItemType, string>;
   tasks: Record<TaskKind, string>;
@@ -30,6 +31,7 @@ export const TEXTS: {
   ],
   startButton: 'Jugar',
   replayButton: 'Jugar de nuevo',
+  agentReady: '¡LISTO!',
   stations: {
     notebook: 'Notebook',
     agent: 'Agente IA',
