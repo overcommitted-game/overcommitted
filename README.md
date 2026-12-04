@@ -6,6 +6,7 @@ Juego de navegador en pixel art: un dev buscando laburo malabarea freelance, age
 npm install
 npm run dev     # http://localhost:5173
 npm run check   # typecheck + lint + tests + build
+npm run e2e     # smoke test en Chromium (la primera vez: npx playwright install chromium)
 ```
 
 Diseño y plan en [`docs/`](docs/).
