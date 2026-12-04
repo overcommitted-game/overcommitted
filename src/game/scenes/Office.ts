@@ -114,6 +114,13 @@ export class Office extends Scene {
     round.update(delta);
 
     const snapshot = round.snapshot();
+    // Over: React hears it once, because without a round this frame is the last one to get here.
+    if (snapshot.phase === 'ended') {
+      EventBus.emit(GameEvents.RoundEnded, round.summary());
+      this.round = null;
+      prompt.hide();
+      return;
+    }
     views.render(snapshot);
     player.render(snapshot.held === null ? null : ICONS[snapshot.held.type], snapshot.speedMultiplier > 1);
 
