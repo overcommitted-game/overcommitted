@@ -7,6 +7,7 @@ import { RECIPES } from '../../data/recipes';
 import { TEXTS } from '../../data/texts';
 import { createArrowPrompt } from '../arrowPrompt';
 import { EventBus } from '../EventBus';
+import { GameEvents } from '../events';
 import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
 import { createPlayer } from '../player';
@@ -66,7 +67,7 @@ export class Office extends Scene {
     // Arrows type the emergency sequences: neither they nor space may scroll the page.
     this.input.keyboard?.addCapture('UP,DOWN,LEFT,RIGHT,SPACE');
 
-    EventBus.emit('current-scene-ready', this);
+    EventBus.emit(GameEvents.SceneReady);
     this.startRound(); // until the start screen exists (T10)
   }
 
