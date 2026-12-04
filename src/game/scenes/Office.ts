@@ -1,4 +1,4 @@
-import { Scene, type GameObjects } from 'phaser';
+import { Scene, Scenes, type GameObjects } from 'phaser';
 import { createRound, type Round } from '../../core/round';
 import type { StationType } from '../../core/types';
 import { BALANCE } from '../../data/balance';
@@ -67,12 +67,21 @@ export class Office extends Scene {
     // Arrows type the emergency sequences: neither they nor space may scroll the page.
     this.input.keyboard?.addCapture('UP,DOWN,LEFT,RIGHT,SPACE');
 
+    const startRound = () => {
+      this.startRound();
+    };
+    EventBus.on(GameEvents.StartRound, startRound);
+    // The EventBus outlives the game (StrictMode creates it twice in dev): a gone scene must stop listening.
+    const stopListening = () => {
+      EventBus.off(GameEvents.StartRound, startRound);
+    };
+    this.events.once(Scenes.Events.SHUTDOWN, stopListening);
+    this.events.once(Scenes.Events.DESTROY, stopListening);
     EventBus.emit(GameEvents.SceneReady);
-    this.startRound(); // until the start screen exists (T10)
   }
 
   /** A fresh round, with the dev back at the spawn. */
-  startRound(): void {
+  private startRound(): void {
     this.round = createRound({ balance: BALANCE, recipes: RECIPES, stations: STATIONS, rng: Math.random });
     this.player?.respawn();
   }
