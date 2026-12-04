@@ -8,3 +8,6 @@ export const GameEvents = {
   HudUpdate: 'hud-update',
   RoundEnded: 'round-ended',
 } as const;
+
+// The HUD does not need 60 updates per second: 10 keep the clock and the bars smooth.
+export const HUD_EMIT_MS = 100;

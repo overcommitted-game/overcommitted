@@ -52,3 +52,29 @@ body {
 .screen button:disabled {
   cursor: wait;
 }
+
+/* The same box as the canvas (16:9, scaled to fit and centered), so the HUD sits on its corners. */
+.hud {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, 100vh * 16 / 9);
+  height: min(100vh, 100vw * 9 / 16);
+  container-type: size;
+  pointer-events: none;
+}
+
+.hud-clock {
+  position: absolute;
+  top: 2cqh;
+  right: 3cqh;
+  font-size: 10cqh;
+}
+
+/* On the bottom wall row. */
+.hud-score {
+  position: absolute;
+  bottom: 0.5cqh;
+  left: 3cqh;
+  font-size: 5cqh;
+}
