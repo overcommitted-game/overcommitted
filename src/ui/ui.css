@@ -9,4 +9,46 @@ body,
 body {
   background: #000;
   overflow: hidden;
+  color: #fff;
+  font-family: monospace;
+}
+
+/* Start and results: over the whole game, which keeps running behind. */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: rgb(0 0 0 / 0.8);
+  text-align: center;
+}
+
+.screen h1,
+.screen p,
+.screen ul {
+  margin: 0;
+}
+
+.screen p {
+  max-width: 40rem;
+}
+
+.screen ul {
+  padding: 0;
+  list-style: none;
+}
+
+.screen button {
+  padding: 0.5rem 2rem;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.screen button:disabled {
+  cursor: wait;
 }

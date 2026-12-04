@@ -1,5 +1,21 @@
+import { useState } from 'react';
+import { EventBus } from './game/EventBus';
+import { GameEvents } from './game/events';
 import { PhaserGame } from './PhaserGame';
+import { StartScreen } from './ui/StartScreen';
 
 export function App() {
-  return <PhaserGame />;
+  const [screen, setScreen] = useState<'start' | 'playing'>('start');
+
+  const play = () => {
+    EventBus.emit(GameEvents.StartRound);
+    setScreen('playing');
+  };
+
+  return (
+    <>
+      <PhaserGame />
+      {screen === 'start' && <StartScreen onPlay={play} />}
+    </>
+  );
 }
