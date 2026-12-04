@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { EventBus } from './game/EventBus';
 import { GameEvents } from './game/events';
 import { PhaserGame } from './PhaserGame';
+import { Hud } from './ui/Hud';
 import { StartScreen } from './ui/StartScreen';
 
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
     <>
       <PhaserGame />
       {screen === 'start' && <StartScreen onPlay={play} />}
+      {screen === 'playing' && <Hud />}
     </>
   );
 }

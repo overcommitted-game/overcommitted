@@ -7,7 +7,7 @@ import { RECIPES } from '../../data/recipes';
 import { TEXTS } from '../../data/texts';
 import { createArrowPrompt } from '../arrowPrompt';
 import { EventBus } from '../EventBus';
-import { GameEvents } from '../events';
+import { GameEvents, HUD_EMIT_MS } from '../events';
 import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
 import { createPlayer } from '../player';
@@ -77,6 +77,14 @@ export class Office extends Scene {
     };
     this.events.once(Scenes.Events.SHUTDOWN, stopListening);
     this.events.once(Scenes.Events.DESTROY, stopListening);
+    // A scene timer: it stops by itself with the scene.
+    this.time.addEvent({
+      delay: HUD_EMIT_MS,
+      loop: true,
+      callback: () => {
+        if (this.round !== null) EventBus.emit(GameEvents.HudUpdate, this.round.snapshot());
+      },
+    });
     EventBus.emit(GameEvents.SceneReady);
   }
 
