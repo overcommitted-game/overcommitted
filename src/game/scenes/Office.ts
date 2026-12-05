@@ -10,7 +10,7 @@ import { EventBus } from '../EventBus';
 import { GameEvents, HUD_EMIT_MS } from '../events';
 import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
-import { createPlayer } from '../player';
+import { createPlayer, loadPlayerArt } from '../player';
 import { createStationViews } from '../stationViews';
 
 // Placeholder colors until the art arrives (T13).
@@ -33,6 +33,10 @@ export class Office extends Scene {
 
   constructor() {
     super('Office');
+  }
+
+  preload(): void {
+    loadPlayerArt(this);
   }
 
   create(): void {
@@ -98,7 +102,7 @@ export class Office extends Scene {
     const { round, player, views, prompt } = this;
     if (player === null || views === null || prompt === null) return;
     player.move(round === null ? 1 : round.snapshot().speedMultiplier);
-    const stationId = findStationInRange(player.sprite, this.stations, INTERACT_RANGE_PX);
+    const stationId = findStationInRange(player.feet(), this.stations, INTERACT_RANGE_PX);
     for (const s of this.stations) s.view.isStroked = s.id === stationId;
     // Taken every frame, so a tap away from a station (or before the round) is not replayed later.
     const tapped = player.takeTap();
