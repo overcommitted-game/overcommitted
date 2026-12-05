@@ -9,7 +9,7 @@ function workStep(state: RoundState, task: TaskState) {
 }
 
 /**
- * The task that holding E at a station of this type advances (spec §5.4):
+ * The task that holding the action key at a station of this type advances (spec §5.4):
  * with an item in hand, only that item's task; with empty hands, the oldest one that needs nothing.
  */
 function taskAt(state: RoundState, stationType: StationType): TaskState | null {
