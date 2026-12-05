@@ -31,7 +31,7 @@ function interactWithAgent(state: RoundState, agent: AgentState): void {
   }
 }
 
-/** Tapping E at a station (spec §5.4): hand items to agents and counters, and take them back. */
+/** Tapping the action key at a station (spec §5.4): hand items to agents and counters, and take them back. */
 export function interact(state: RoundState, station: Station): void {
   const agent = state.agents[station.id];
   if (agent !== undefined) {

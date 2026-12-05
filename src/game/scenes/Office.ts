@@ -108,7 +108,7 @@ export class Office extends Scene {
     // Taken every frame, so a tap away from a station (or before the round) is not replayed later.
     const tapped = player.takeTap();
     const arrows = player.takeArrows();
-    // Without a round, E does nothing.
+    // Without a round, the action key does nothing.
     if (round === null) return;
 
     if (stationId !== null && tapped) round.interact(stationId);

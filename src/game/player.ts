@@ -22,7 +22,7 @@ export function loadPlayerArt(scene: Scene): void {
   }
 }
 
-/** The dev: MetroCity layers in a container with an arcade body, moved with WASD, acting with E, typing arrows. */
+/** The dev: MetroCity layers in a container with an arcade body, moved with WASD, acting with space, typing arrows. */
 export function createPlayer(scene: Scene, x: number, y: number) {
   const layers = LAYERS.map(({ key, row }) => ({ row, sprite: scene.add.sprite(0, 0, key, row * FRAMES_PER_ROW) }));
   const sprite = scene.add.container(x, y, [scene.add.image(0, 0, 'dev-shadow'), ...layers.map((l) => l.sprite)]);
@@ -37,9 +37,9 @@ export function createPlayer(scene: Scene, x: number, y: number) {
   let facing: Facing = 'down';
 
   // Phaser keys are for what is held (moving, working); presses come straight from the DOM, below.
-  const { W, A, S, D, E } = Input.Keyboard.KeyCodes;
+  const { W, A, S, D, SPACE } = Input.Keyboard.KeyCodes;
   const keys = { up: keyboard.addKey(W), left: keyboard.addKey(A), down: keyboard.addKey(S), right: keyboard.addKey(D) };
-  const action = keyboard.addKey(E);
+  const action = keyboard.addKey(SPACE);
 
   // Phaser drops a press shorter than one frame (JustDown) and replays its queued key events when
   // several land in one frame (a fast arrow counts twice). The DOM keydown sees each press once, in order.
@@ -65,7 +65,7 @@ export function createPlayer(scene: Scene, x: number, y: number) {
     feet(): { x: number; y: number } {
       return body.center;
     },
-    /** True once per press of E since the last call. */
+    /** True once per press of space since the last call. */
     takeTap(): boolean {
       const wasTapped = tapped;
       tapped = false;
