@@ -1,6 +1,6 @@
 import { Scene, type GameObjects } from 'phaser';
 import { createRound, type Round } from '../../core/round';
-import type { StationType } from '../../core/types';
+import { OFFICE_FRAMES, STATION_ART } from '../../data/art';
 import { BALANCE } from '../../data/balance';
 import { ICONS } from '../../data/icons';
 import { RECIPES } from '../../data/recipes';
@@ -11,17 +11,6 @@ import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
 import { createPlayer, loadPlayerArt } from '../player';
 import { createStationViews } from '../stationViews';
-
-// Placeholder colors until the art arrives (T13).
-const STATION_COLORS: Record<StationType, number> = {
-  notebook: 0x4a90d9,
-  agent: 0x9b59b6,
-  coffee: 0x8b5a2b,
-  study: 0x27ae60,
-  interview: 0xe67e22,
-  linkedin: 0x0a66c2,
-  counter: 0x95a5a6,
-};
 
 export class Office extends Scene {
   private round: Round | null = null;
@@ -36,6 +25,9 @@ export class Office extends Scene {
 
   preload(): void {
     loadPlayerArt(this);
+    // The sheet's frames come from our own data, not from a JSON file next to it.
+    const frames = Object.entries(OFFICE_FRAMES).map(([filename, [x, y, w, h]]) => ({ filename, frame: { x, y, w, h } }));
+    this.load.atlas('office', 'assets/pixel-office/pixel-office-assets.png', { frames });
   }
 
   create(): void {
@@ -51,12 +43,14 @@ export class Office extends Scene {
 
     this.stations = STATION_LAYOUT.map((s) => {
       const [x, y, w, h] = [s.x * TILE, s.y * TILE, s.w * TILE, s.h * TILE];
-      const view = this.add.rectangle(x, y, w, h, STATION_COLORS[s.type]).setOrigin(0).setStrokeStyle(2, 0xffffff);
+      for (const art of STATION_ART[s.type]) this.add.image(x + art.x, y + art.y, 'office', art.frame).setOrigin(0);
+      // Unfilled: the rectangle is the station's collision box, and its outline shows when it is in reach.
+      const view = this.add.rectangle(x, y, w, h).setOrigin(0).setStrokeStyle(1, 0xffffff);
       view.isStroked = false;
       this.physics.add.existing(view, true);
       this.add
-        .text(x + w / 2, y + h / 2, TEXTS.stations[s.type], { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' })
-        .setOrigin(0.5);
+        .text(x + w / 2, y + h + 1, TEXTS.stations[s.type], { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' })
+        .setOrigin(0.5, 0);
       return { id: s.id, x, y, w, h, view };
     });
     this.views = createStationViews(this, this.stations);
