@@ -26,7 +26,7 @@ export const TEXTS: {
   tagline: 'Buscás laburo, hacés freelance, estudiás inglés y se te prende fuego la notebook. Un día normal.',
   controls: [
     'WASD: moverte',
-    'E: agarrar / dejar (tocá) o trabajar (mantené)',
+    'Espacio: agarrar / dejar (tocá) o trabajar (mantené)',
     'Flechas: apagar incendios (en emergencias)',
   ],
   startButton: 'Jugar',

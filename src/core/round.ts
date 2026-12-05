@@ -37,7 +37,7 @@ export class Round {
     return inputArrow(this.state, stationId, arrow);
   }
 
-  /** Holding E at a station for one frame. */
+  /** Holding the action key at a station for one frame. */
   work(stationId: string, dtMs: number): void {
     const station = this.usableStation(stationId);
     if (station === null) return;
@@ -45,7 +45,7 @@ export class Round {
     work(this.state, station.type, Math.min(dtMs, this.state.config.balance.maxDtMs));
   }
 
-  /** Tapping E at a station once. */
+  /** Tapping the action key at a station once. */
   interact(stationId: string): void {
     const station = this.usableStation(stationId);
     if (station !== null) interact(this.state, station);
