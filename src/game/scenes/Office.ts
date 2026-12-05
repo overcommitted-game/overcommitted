@@ -39,7 +39,14 @@ export class Office extends Scene {
       w: (WORLD_TILES.w - 2) * TILE,
       h: (WORLD_TILES.h - HUD_ROWS - 1) * TILE,
     };
-    this.add.rectangle(floor.x, floor.y, floor.w, floor.h, 0x3b3b4f).setOrigin(0);
+    // Pixel Office has no floor or wall tiles: a checkered floor and the back wall, with its baseboard.
+    this.add
+      .grid(floor.x, floor.y, floor.w, floor.h, TILE, TILE, 0x3b3b4f)
+      .setAltFillStyle(0x46465e)
+      .setCellPadding(0)
+      .setOrigin(0);
+    this.add.rectangle(floor.x, floor.y - 2 * TILE, floor.w, 2 * TILE, 0x8a8fb0).setOrigin(0);
+    this.add.rectangle(floor.x, floor.y - 3, floor.w, 3, 0x2b2b3d).setOrigin(0);
     this.physics.world.setBounds(floor.x, floor.y, floor.w, floor.h);
 
     this.stations = STATION_LAYOUT.map((s) => {
