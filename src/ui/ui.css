@@ -53,6 +53,15 @@ body {
   cursor: wait;
 }
 
+.results-score {
+  font-size: 3rem;
+}
+
+.results-stars {
+  font-size: 2.5rem;
+  color: gold;
+}
+
 /* The same box as the canvas (16:9, scaled to fit and centered), so the HUD sits on its corners. */
 .hud {
   position: fixed;
