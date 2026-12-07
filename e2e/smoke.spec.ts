@@ -23,6 +23,14 @@ test('game boots and a round runs', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('start screen shows the saved best score', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('overcommitted.best', '420');
+  });
+  await page.goto('/');
+  await expect(page.getByText('Tu mejor puntaje: 420')).toBeVisible();
+});
+
 test('round ends, shows results and replays clean', async ({ page }) => {
   // A fake clock, installed before the page loads: time flows normally until runFor fast-forwards it.
   await page.clock.install();
