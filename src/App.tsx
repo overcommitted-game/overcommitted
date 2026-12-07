@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
 import type { RoundSummary } from './core/types';
-import { TEXTS } from './data/texts';
 import { EventBus } from './game/EventBus';
 import { GameEvents } from './game/events';
 import { PhaserGame } from './PhaserGame';
+import { loadBest, saveBest } from './ui/bestScore';
 import { Hud } from './ui/Hud';
+import { ResultsScreen } from './ui/ResultsScreen';
 import { StartScreen } from './ui/StartScreen';
 
 export function App() {
   const [screen, setScreen] = useState<'start' | 'playing' | 'results'>('start');
-  const [lastSummary, setLastSummary] = useState<RoundSummary | null>(null);
+  const [results, setResults] = useState<{ summary: RoundSummary; best: number; newRecord: boolean } | null>(null);
 
   useEffect(() => {
+    // Saved here, once per round end: in a render or an effect StrictMode would save twice,
+    // and the second call would say it was not a record.
     const onEnded = (summary: RoundSummary) => {
-      setLastSummary(summary);
+      // Not read back after saving: with blocked storage, the best is still at least this round's score.
+      const best = Math.max(loadBest(), summary.score);
+      setResults({ summary, best, newRecord: saveBest(summary.score) });
       setScreen('results');
     };
     EventBus.on(GameEvents.RoundEnded, onEnded);
@@ -32,16 +37,7 @@ export function App() {
       <PhaserGame />
       {screen === 'start' && <StartScreen onPlay={play} />}
       {screen === 'playing' && <Hud />}
-      {/* Placeholder until the real results screen (T12). */}
-      {screen === 'results' && lastSummary !== null && (
-        <div className="screen">
-          <h1>{TEXTS.results.title}</h1>
-          <p>{lastSummary.score}</p>
-          <button type="button" onClick={play}>
-            {TEXTS.replayButton}
-          </button>
-        </div>
-      )}
+      {screen === 'results' && results !== null && <ResultsScreen {...results} onReplay={play} />}
     </>
   );
 }
