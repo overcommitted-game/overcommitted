@@ -19,6 +19,7 @@ export const TEXTS: {
     incidents: string;
     best: string;
     newRecord: string;
+    starsLabel: string;
     byStars: [string, string, string, string];
   };
 } = {
@@ -67,6 +68,7 @@ export const TEXTS: {
     incidents: 'Incidentes resueltos',
     best: 'Tu mejor puntaje',
     newRecord: '¡Nuevo récord!',
+    starsLabel: 'de 3 estrellas',
     byStars: [
       'Te quedaste sin laburo. Probá de nuevo.',
       'Zafaste, pero el cliente no está contento.',

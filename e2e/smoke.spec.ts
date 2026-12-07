@@ -22,3 +22,21 @@ test('game boots and a round runs', async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test('round ends, shows results and replays clean', async ({ page }) => {
+  // A fake clock, installed before the page loads: time flows normally until runFor fast-forwards it.
+  await page.clock.install();
+  await page.goto('/');
+  const play = page.getByRole('button', { name: 'Jugar', exact: true });
+  await expect(play).toBeEnabled();
+  await play.click();
+  const clock = page.getByTestId('clock');
+  await expect(clock).toHaveText('5:00');
+
+  await page.clock.runFor(300_000);
+  await expect(page.getByRole('heading', { name: 'Se terminó la jornada' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /de 3 estrellas/ })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Jugar de nuevo' }).click();
+  await expect(clock).toHaveText('5:00');
+});
