@@ -32,8 +32,15 @@ test('start screen shows the saved best score', async ({ page }) => {
 });
 
 test('round ends, shows results and replays clean', async ({ page }) => {
+  test.slow(); // CI draws much slower than a dev machine
   // A fake clock, installed before the page loads: time flows normally until runFor fast-forwards it.
   await page.clock.install();
+  // 20 frames per second instead of 60: a whole round at 60 timed out in CI.
+  // 50 ms stays under the core's maxDtMs, so no game time is lost.
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = (callback) => window.setTimeout(() => { callback(performance.now()); }, 50);
+    window.cancelAnimationFrame = (id) => { window.clearTimeout(id); };
+  });
   await page.goto('/');
   const play = page.getByRole('button', { name: 'Jugar', exact: true });
   await expect(play).toBeEnabled();
