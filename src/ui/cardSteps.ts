@@ -9,3 +9,8 @@ export function cardSteps(recipe: Recipe, stepIndex: number): Array<{ icon: stri
     current: i === stepIndex,
   }));
 }
+
+/** Under a quarter of the time left: the card's bar changes color and blinks. */
+export function isRunningOut(task: { remainingMs: number; timeLimitMs: number }): boolean {
+  return task.remainingMs < task.timeLimitMs * 0.25;
+}
