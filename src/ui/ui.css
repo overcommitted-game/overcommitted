@@ -87,3 +87,94 @@ body {
   left: 3cqh;
   font-size: 5cqh;
 }
+
+/* On the wall rows above the floor (HUD_ROWS, 26cqh), so they never cover a station. */
+.cards {
+  position: absolute;
+  top: 2cqh;
+  left: 3cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Five of these (maxPendingTasks) fit to the left of the clock. */
+.card {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 27cqh;
+  height: 20cqh;
+  padding: 1cqh;
+  background: #f4ecd8;
+  color: #1d1d2b;
+  font-size: 2.6cqh;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.card-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.6cqh;
+}
+
+.card-steps span {
+  position: relative;
+  padding: 0.3cqh;
+  border: 0.3cqh solid transparent;
+}
+
+.card-steps span + span {
+  margin-left: 3cqh;
+}
+
+.card-steps span + span::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  width: 3cqh;
+  margin-right: 0.3cqh;
+}
+
+.card-steps .current {
+  border-color: #d9480f;
+}
+
+/* Faded through the color and not the opacity, which would fade the check mark too. */
+.card-steps .done {
+  color: rgb(29 29 43 / 0.35);
+}
+
+.card-steps .done::after {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  bottom: -0.5cqh;
+  color: #2b8a3e;
+  font-weight: bold;
+}
+
+.card-time {
+  height: 1.5cqh;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.card-time div {
+  height: 100%;
+  background: #2b8a3e;
+}
+
+.card-time .running-out {
+  background: #e03131;
+  animation: blink 0.6s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.3;
+  }
+}
