@@ -1,3 +1,10 @@
+/* Drawn on an 8 px grid: it only looks sharp at multiples of 8, so the sizes below are 8, 16, 24... px. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/assets/fonts/press-start-2p.woff2') format('woff2');
+  font-display: swap;
+}
+
 html,
 body,
 #root,
@@ -10,7 +17,10 @@ body {
   background: #000;
   overflow: hidden;
   color: #fff;
-  font-family: monospace;
+  font-family: 'Press Start 2P', monospace;
+  /* The font has no bold, and the one browsers make up is blurry. */
+  font-synthesis: none;
+  line-height: 1.5;
 }
 
 /* Start and results: over the whole game, which keeps running behind. */
@@ -45,7 +55,6 @@ body {
 .screen button {
   padding: 0.5rem 2rem;
   font: inherit;
-  font-size: 1.25rem;
   cursor: pointer;
 }
 
@@ -59,6 +68,14 @@ body {
 
 .results-stars {
   font-size: 2.5rem;
+  color: gold;
+}
+
+.results-stars span {
+  color: rgb(255 255 255 / 0.25);
+}
+
+.screen strong {
   color: gold;
 }
 
@@ -77,15 +94,16 @@ body {
   position: absolute;
   top: 2cqh;
   right: 3cqh;
-  font-size: 10cqh;
+  font-size: calc(24 / 360 * 100cqh);
 }
 
 /* On the bottom wall row. */
 .hud-score {
   position: absolute;
-  bottom: 0.5cqh;
+  bottom: 0;
   left: 3cqh;
-  font-size: 5cqh;
+  font-size: calc(16 / 360 * 100cqh);
+  line-height: 1;
 }
 
 /* On the wall rows above the floor (HUD_ROWS, 26cqh), so they never cover a station. */
@@ -110,7 +128,8 @@ body {
   padding: 1cqh;
   background: #f4ecd8;
   color: #1d1d2b;
-  font-size: 2.6cqh;
+  font-size: calc(8 / 360 * 100cqh);
+  line-height: 1.25;
   text-align: center;
   transition: transform 0.2s;
 }
@@ -119,7 +138,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3.6cqh;
 }
 
 /* 16 px of the 360 the canvas is tall: the same pixel size as the world. */
@@ -143,7 +161,9 @@ body {
 .card-steps span + span::before {
   content: '→';
   position: absolute;
+  top: 50%;
   right: 100%;
+  transform: translateY(-50%);
   width: 3cqh;
   margin-right: 0.3cqh;
 }

@@ -38,6 +38,14 @@ test('start screen shows the saved best score', async ({ page }) => {
   await expect(page.getByText('Tu mejor puntaje: 420')).toBeVisible();
 });
 
+test('the interface uses the pixel font', async ({ page }) => {
+  await page.goto('/');
+  const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family));
+  await expect.poll(loadedFonts).toEqual([expect.stringContaining('Press Start 2P')]);
+  await expect(page.getByRole('heading')).toHaveCSS('font-family', /Press Start 2P/);
+  await expect(page.getByRole('button')).toHaveCSS('font-family', /Press Start 2P/);
+});
+
 test('round ends, shows results and replays clean', async ({ page }) => {
   test.slow(); // CI draws much slower than a dev machine
   // A fake clock, installed before the page loads: time flows normally until runFor fast-forwards it.
