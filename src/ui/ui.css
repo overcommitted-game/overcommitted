@@ -1,4 +1,11 @@
-/* Drawn on an 8 px grid: it only looks sharp at multiples of 8, so the sizes below are 8, 16, 24... px. */
+/* For everything to read. Drawn on a 16 px grid: that size and its multiples are the sharpest. */
+@font-face {
+  font-family: 'VT323';
+  src: url('/assets/fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* For the title, the big numbers and the symbols VT323 does not have (→ ★). On an 8 px grid. */
 @font-face {
   font-family: 'Press Start 2P';
   src: url('/assets/fonts/press-start-2p.woff2') format('woff2');
@@ -17,18 +24,27 @@ body {
   background: #000;
   overflow: hidden;
   color: #fff;
-  font-family: 'Press Start 2P', monospace;
-  /* The font has no bold, and the one browsers make up is blurry. */
+  font-family: 'VT323', monospace;
+  /* These fonts have no bold, and the one browsers make up is blurry. */
   font-synthesis: none;
-  line-height: 1.5;
+  line-height: 1.25;
+}
+
+h1,
+.hud-clock,
+.hud-score,
+.results-score,
+.results-stars,
+.card-steps,
+.world-text.arrow {
+  font-family: 'Press Start 2P', monospace;
 }
 
 /* The signs in the world (worldText.ts), in px of the 640×360 canvas: Phaser scales their container with it. */
 .world-text {
   width: max-content;
   color: #fff;
-  font-family: monospace;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1;
   text-align: center;
   white-space: pre-line;
@@ -62,7 +78,7 @@ body {
 }
 
 .world-text.arrow {
-  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
 }
 
 /* Start and results: over the whole game, which keeps running behind. */
@@ -95,7 +111,12 @@ body {
   gap: 1rem;
   padding: 2rem;
   background: #1d1d2b;
+  font-size: 2rem;
   text-align: center;
+}
+
+.panel h1 {
+  font-size: 2rem;
 }
 
 .screen h1,
@@ -207,8 +228,8 @@ body {
   padding: 1cqh;
   background: #f4ecd8;
   color: #1d1d2b;
-  font-size: calc(8 / 360 * 100cqh);
-  line-height: 1.25;
+  font-size: calc(16 / 360 * 100cqh);
+  line-height: 1;
   text-align: center;
   transition: transform 0.2s;
 }
@@ -217,6 +238,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: calc(8 / 360 * 100cqh);
 }
 
 /* 16 px of the 360 the canvas is tall: the same pixel size as the world. */

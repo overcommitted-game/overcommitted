@@ -44,12 +44,13 @@ test('the signs in the world are text, not stretched canvas pixels', async ({ pa
   await expect(page.getByText('Agente IA')).toHaveCount(3);
 });
 
-test('the interface uses the pixel font', async ({ page }) => {
+test('words are set in the readable font, and the title in the pixel one', async ({ page }) => {
   await page.goto('/');
-  const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family));
-  await expect.poll(loadedFonts).toEqual([expect.stringContaining('Press Start 2P')]);
-  await expect(page.getByRole('heading')).toHaveCSS('font-family', /Press Start 2P/);
-  await expect(page.getByRole('button')).toHaveCSS('font-family', /Press Start 2P/);
+  const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family.replaceAll('"', '')).sort());
+  await expect.poll(loadedFonts).toEqual(['Press Start 2P', 'VT323']);
+  await expect(page.getByRole('heading')).toHaveCSS('font-family', /^"Press Start 2P"/);
+  await expect(page.getByRole('button')).toHaveCSS('font-family', /^VT323/);
+  await expect(page.getByText('Cafetera')).toHaveCSS('font-family', /^VT323/);
 });
 
 test('round ends, shows results and replays clean', async ({ page }) => {
