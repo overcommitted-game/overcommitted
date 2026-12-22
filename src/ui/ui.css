@@ -28,12 +28,31 @@ body {
   position: fixed;
   inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Four hard shadows and no corners: the stepped border of an 8-bit box. */
+.panel,
+.panel button,
+.card {
+  box-shadow:
+    0 calc(-1 * var(--edge)) var(--edge-color),
+    0 var(--edge) var(--edge-color),
+    calc(-1 * var(--edge)) 0 var(--edge-color),
+    var(--edge) 0 var(--edge-color);
+}
+
+.panel {
+  --edge: 4px;
+  --edge-color: #f4ecd8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 1rem;
   padding: 2rem;
-  background: rgb(0 0 0 / 0.8);
+  background: #1d1d2b;
   text-align: center;
 }
 
@@ -53,12 +72,28 @@ body {
 }
 
 .screen button {
+  --edge-color: #d9480f;
+  margin-top: 0.5rem;
   padding: 0.5rem 2rem;
+  border: 0;
+  background: #f4ecd8;
+  color: #1d1d2b;
   font: inherit;
   cursor: pointer;
 }
 
+.screen button:hover {
+  background: gold;
+}
+
+/* Outside the border, which would hide the browser's own outline. */
+.screen button:focus-visible {
+  outline: 4px solid gold;
+  outline-offset: 8px;
+}
+
 .screen button:disabled {
+  opacity: 0.5;
   cursor: wait;
 }
 
@@ -118,6 +153,8 @@ body {
 
 /* Five of these (maxPendingTasks) fit to the left of the clock. */
 .card {
+  --edge: calc(2 / 360 * 100cqh);
+  --edge-color: #0c0c14;
   position: absolute;
   box-sizing: border-box;
   display: flex;

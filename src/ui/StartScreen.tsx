@@ -22,21 +22,23 @@ export function StartScreen({ onPlay }: { onPlay: () => void }) {
 
   return (
     <div className="screen">
-      <h1>{TEXTS.title}</h1>
-      <p>{TEXTS.tagline}</p>
-      <ul>
-        {TEXTS.controls.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      {best > 0 && (
-        <p>
-          {TEXTS.results.best}: {best}
-        </p>
-      )}
-      <button type="button" disabled={!ready} onClick={onPlay}>
-        {TEXTS.startButton}
-      </button>
+      <div className="panel">
+        <h1>{TEXTS.title}</h1>
+        <p>{TEXTS.tagline}</p>
+        <ul>
+          {TEXTS.controls.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        {best > 0 && (
+          <p>
+            {TEXTS.results.best}: {best}
+          </p>
+        )}
+        <button type="button" disabled={!ready} onClick={onPlay}>
+          {TEXTS.startButton}
+        </button>
+      </div>
     </div>
   );
 }
