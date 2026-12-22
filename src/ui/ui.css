@@ -12,6 +12,11 @@
   font-display: swap;
 }
 
+/* One pixel of the world on this screen: the canvas is 640×360 and fills the window (16:9). Sizes in it grow with the monitor. */
+:root {
+  --px: calc(min(100vh, 100vw * 9 / 16) / 360);
+}
+
 html,
 body,
 #root,
@@ -103,20 +108,20 @@ h1,
 }
 
 .panel {
-  --edge: 4px;
+  --edge: calc(2 * var(--px));
   --edge-color: #f4ecd8;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 2rem;
+  gap: calc(8 * var(--px));
+  padding: calc(16 * var(--px));
   background: #1d1d2b;
-  font-size: 2rem;
+  font-size: calc(16 * var(--px));
   text-align: center;
 }
 
 .panel h1 {
-  font-size: 2rem;
+  font-size: calc(16 * var(--px));
 }
 
 .screen h1,
@@ -126,7 +131,8 @@ h1,
 }
 
 .screen p {
-  max-width: 40rem;
+  max-width: calc(320 * var(--px));
+  text-wrap: balance;
 }
 
 .screen ul {
@@ -136,8 +142,8 @@ h1,
 
 .screen button {
   --edge-color: #d9480f;
-  margin-top: 0.5rem;
-  padding: 0.5rem 2rem;
+  margin-top: calc(4 * var(--px));
+  padding: calc(4 * var(--px)) calc(16 * var(--px));
   border: 0;
   background: #f4ecd8;
   color: #1d1d2b;
@@ -151,8 +157,8 @@ h1,
 
 /* Outside the border, which would hide the browser's own outline. */
 .screen button:focus-visible {
-  outline: 4px solid gold;
-  outline-offset: 8px;
+  outline: calc(2 * var(--px)) solid gold;
+  outline-offset: calc(4 * var(--px));
 }
 
 .screen button:disabled {
@@ -161,11 +167,11 @@ h1,
 }
 
 .results-score {
-  font-size: 3rem;
+  font-size: calc(24 * var(--px));
 }
 
 .results-stars {
-  font-size: 2.5rem;
+  font-size: calc(24 * var(--px));
   color: gold;
 }
 
@@ -192,7 +198,7 @@ h1,
   position: absolute;
   top: 2cqh;
   right: 3cqh;
-  font-size: calc(24 / 360 * 100cqh);
+  font-size: calc(24 * var(--px));
 }
 
 /* On the bottom wall row. */
@@ -200,7 +206,7 @@ h1,
   position: absolute;
   bottom: 0;
   left: 3cqh;
-  font-size: calc(16 / 360 * 100cqh);
+  font-size: calc(16 * var(--px));
   line-height: 1;
 }
 
@@ -216,7 +222,7 @@ h1,
 
 /* Five of these (maxPendingTasks) fit to the left of the clock. */
 .card {
-  --edge: calc(2 / 360 * 100cqh);
+  --edge: calc(2 * var(--px));
   --edge-color: #0c0c14;
   position: absolute;
   box-sizing: border-box;
@@ -228,7 +234,7 @@ h1,
   padding: 1cqh;
   background: #f4ecd8;
   color: #1d1d2b;
-  font-size: calc(16 / 360 * 100cqh);
+  font-size: calc(16 * var(--px));
   line-height: 1;
   text-align: center;
   transition: transform 0.2s;
@@ -238,14 +244,13 @@ h1,
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(8 / 360 * 100cqh);
+  font-size: calc(8 * var(--px));
 }
 
-/* 16 px of the 360 the canvas is tall: the same pixel size as the world. */
 .card-steps img {
   display: block;
-  width: calc(16 / 360 * 100cqh);
-  height: calc(16 / 360 * 100cqh);
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
   image-rendering: pixelated;
 }
 
@@ -282,7 +287,7 @@ h1,
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/assets/icons/check.png') center / calc(16 / 360 * 100cqh) no-repeat;
+  background: url('/assets/icons/check.png') center / calc(16 * var(--px)) no-repeat;
   image-rendering: pixelated;
 }
 

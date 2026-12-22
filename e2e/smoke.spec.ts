@@ -77,3 +77,16 @@ test('round ends, shows results and replays clean', async ({ page }) => {
   await page.getByRole('button', { name: 'Jugar de nuevo' }).click();
   await expect(clock).toHaveText('5:00');
 });
+
+test('the start screen grows with the monitor', async ({ page }) => {
+  await page.goto('/');
+  const shareOfScreen = async (width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    const box = await page.locator('.panel').boundingBox();
+    return (box?.height ?? 0) / height;
+  };
+  await page.evaluate(() => document.fonts.ready);
+  const onLaptop = await shareOfScreen(1280, 720);
+  expect(onLaptop).toBeGreaterThan(0.4);
+  expect(await shareOfScreen(2560, 1440)).toBeCloseTo(onLaptop, 1);
+});
