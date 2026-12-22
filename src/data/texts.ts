@@ -48,7 +48,7 @@ export const TEXTS: {
     englishNotes: 'Apuntes de inglés',
     frameworkNotes: 'Apuntes del framework',
   },
-  // A card fits 3 lines of 11 characters, so no word can be longer than that.
+  // A card fits 2 lines of 14 characters.
   tasks: {
     clientBug: '"Es un toque"',
     sideFeature: 'Otra app de tareas',

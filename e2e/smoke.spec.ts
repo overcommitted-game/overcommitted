@@ -38,12 +38,19 @@ test('start screen shows the saved best score', async ({ page }) => {
   await expect(page.getByText('Tu mejor puntaje: 420')).toBeVisible();
 });
 
-test('the interface uses the pixel font', async ({ page }) => {
+test('the signs in the world are text, not stretched canvas pixels', async ({ page }) => {
   await page.goto('/');
-  const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family));
-  await expect.poll(loadedFonts).toEqual([expect.stringContaining('Press Start 2P')]);
-  await expect(page.getByRole('heading')).toHaveCSS('font-family', /Press Start 2P/);
-  await expect(page.getByRole('button')).toHaveCSS('font-family', /Press Start 2P/);
+  await expect(page.getByText('Cafetera')).toBeVisible();
+  await expect(page.getByText('Agente IA')).toHaveCount(3);
+});
+
+test('words are set in the readable font, and the title in the pixel one', async ({ page }) => {
+  await page.goto('/');
+  const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family.replaceAll('"', '')).sort());
+  await expect.poll(loadedFonts).toEqual(['Press Start 2P', 'VT323']);
+  await expect(page.getByRole('heading')).toHaveCSS('font-family', /^"Press Start 2P"/);
+  await expect(page.getByRole('button')).toHaveCSS('font-family', /^VT323/);
+  await expect(page.getByText('Cafetera')).toHaveCSS('font-family', /^VT323/);
 });
 
 test('round ends, shows results and replays clean', async ({ page }) => {
@@ -69,4 +76,17 @@ test('round ends, shows results and replays clean', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Jugar de nuevo' }).click();
   await expect(clock).toHaveText('5:00');
+});
+
+test('the start screen grows with the monitor', async ({ page }) => {
+  await page.goto('/');
+  const shareOfScreen = async (width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    const box = await page.locator('.panel').boundingBox();
+    return (box?.height ?? 0) / height;
+  };
+  await page.evaluate(() => document.fonts.ready);
+  const onLaptop = await shareOfScreen(1280, 720);
+  expect(onLaptop).toBeGreaterThan(0.4);
+  expect(await shareOfScreen(2560, 1440)).toBeCloseTo(onLaptop, 1);
 });

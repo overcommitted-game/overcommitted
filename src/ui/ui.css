@@ -1,8 +1,20 @@
-/* Drawn on an 8 px grid: it only looks sharp at multiples of 8, so the sizes below are 8, 16, 24... px. */
+/* For everything to read. Drawn on a 16 px grid: that size and its multiples are the sharpest. */
+@font-face {
+  font-family: 'VT323';
+  src: url('/assets/fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* For the title, the big numbers and the symbols VT323 does not have (→ ★). On an 8 px grid. */
 @font-face {
   font-family: 'Press Start 2P';
   src: url('/assets/fonts/press-start-2p.woff2') format('woff2');
   font-display: swap;
+}
+
+/* One pixel of the world on this screen: the canvas is 640×360 and fills the window (16:9). Sizes in it grow with the monitor. */
+:root {
+  --px: calc(min(100vh, 100vw * 9 / 16) / 360);
 }
 
 html,
@@ -17,10 +29,61 @@ body {
   background: #000;
   overflow: hidden;
   color: #fff;
-  font-family: 'Press Start 2P', monospace;
-  /* The font has no bold, and the one browsers make up is blurry. */
+  font-family: 'VT323', monospace;
+  /* These fonts have no bold, and the one browsers make up is blurry. */
   font-synthesis: none;
-  line-height: 1.5;
+  line-height: 1.25;
+}
+
+h1,
+.hud-clock,
+.hud-score,
+.results-score,
+.results-stars,
+.card-steps,
+.world-text.arrow {
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* The signs in the world (worldText.ts), in px of the 640×360 canvas: Phaser scales their container with it. */
+.world-text {
+  width: max-content;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  white-space: pre-line;
+  /* A dark outline: the signs go over the furniture and the checkered floor. */
+  text-shadow:
+    0 0.5px #0c0c14,
+    0.5px 0 #0c0c14,
+    0 -0.5px #0c0c14,
+    -0.5px 0 #0c0c14;
+}
+
+.world-text.below {
+  translate: -50% 0;
+}
+
+.world-text.above {
+  translate: -50% -100%;
+}
+
+.world-text.center {
+  translate: -50% -50%;
+}
+
+.world-text.incident {
+  max-width: 110px;
+  color: #ff8f8f;
+}
+
+.world-text.ready {
+  color: #ffd23f;
+}
+
+.world-text.arrow {
+  font-size: 8px;
 }
 
 /* Start and results: over the whole game, which keeps running behind. */
@@ -45,15 +108,20 @@ body {
 }
 
 .panel {
-  --edge: 4px;
+  --edge: calc(2 * var(--px));
   --edge-color: #f4ecd8;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 2rem;
+  gap: calc(8 * var(--px));
+  padding: calc(16 * var(--px));
   background: #1d1d2b;
+  font-size: calc(16 * var(--px));
   text-align: center;
+}
+
+.panel h1 {
+  font-size: calc(16 * var(--px));
 }
 
 .screen h1,
@@ -63,7 +131,8 @@ body {
 }
 
 .screen p {
-  max-width: 40rem;
+  max-width: calc(320 * var(--px));
+  text-wrap: balance;
 }
 
 .screen ul {
@@ -73,8 +142,8 @@ body {
 
 .screen button {
   --edge-color: #d9480f;
-  margin-top: 0.5rem;
-  padding: 0.5rem 2rem;
+  margin-top: calc(4 * var(--px));
+  padding: calc(4 * var(--px)) calc(16 * var(--px));
   border: 0;
   background: #f4ecd8;
   color: #1d1d2b;
@@ -88,8 +157,8 @@ body {
 
 /* Outside the border, which would hide the browser's own outline. */
 .screen button:focus-visible {
-  outline: 4px solid gold;
-  outline-offset: 8px;
+  outline: calc(2 * var(--px)) solid gold;
+  outline-offset: calc(4 * var(--px));
 }
 
 .screen button:disabled {
@@ -98,11 +167,11 @@ body {
 }
 
 .results-score {
-  font-size: 3rem;
+  font-size: calc(24 * var(--px));
 }
 
 .results-stars {
-  font-size: 2.5rem;
+  font-size: calc(24 * var(--px));
   color: gold;
 }
 
@@ -129,7 +198,7 @@ body {
   position: absolute;
   top: 2cqh;
   right: 3cqh;
-  font-size: calc(24 / 360 * 100cqh);
+  font-size: calc(24 * var(--px));
 }
 
 /* On the bottom wall row. */
@@ -137,7 +206,7 @@ body {
   position: absolute;
   bottom: 0;
   left: 3cqh;
-  font-size: calc(16 / 360 * 100cqh);
+  font-size: calc(16 * var(--px));
   line-height: 1;
 }
 
@@ -153,7 +222,7 @@ body {
 
 /* Five of these (maxPendingTasks) fit to the left of the clock. */
 .card {
-  --edge: calc(2 / 360 * 100cqh);
+  --edge: calc(2 * var(--px));
   --edge-color: #0c0c14;
   position: absolute;
   box-sizing: border-box;
@@ -165,8 +234,8 @@ body {
   padding: 1cqh;
   background: #f4ecd8;
   color: #1d1d2b;
-  font-size: calc(8 / 360 * 100cqh);
-  line-height: 1.25;
+  font-size: calc(16 * var(--px));
+  line-height: 1;
   text-align: center;
   transition: transform 0.2s;
 }
@@ -175,13 +244,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: calc(8 * var(--px));
 }
 
-/* 16 px of the 360 the canvas is tall: the same pixel size as the world. */
 .card-steps img {
   display: block;
-  width: calc(16 / 360 * 100cqh);
-  height: calc(16 / 360 * 100cqh);
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
   image-rendering: pixelated;
 }
 
@@ -218,7 +287,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/assets/icons/check.png') center / calc(16 / 360 * 100cqh) no-repeat;
+  background: url('/assets/icons/check.png') center / calc(16 * var(--px)) no-repeat;
   image-rendering: pixelated;
 }
 
