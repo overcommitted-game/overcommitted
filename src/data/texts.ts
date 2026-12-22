@@ -1,6 +1,6 @@
 import type { IncidentKind, ItemType, StationType, TaskKind } from '../core/types';
 
-// All the game's copy lives here (Rioplatense Spanish, voseo). Polished in T15.
+// All the game's copy lives here (Rioplatense Spanish, voseo).
 export const TEXTS: {
   title: string;
   tagline: string;
@@ -24,15 +24,15 @@ export const TEXTS: {
   };
 } = {
   title: 'Overcommitted',
-  tagline: 'Buscás laburo, hacés freelance, estudiás inglés y se te prende fuego la notebook. Un día normal.',
+  tagline: 'Cinco minutos en la vida de alguien que dijo que sí a todo.',
   controls: [
     'WASD: moverte',
     'Espacio: agarrar / dejar (tocá) o trabajar (mantené)',
-    'Flechas: apagar incendios (en emergencias)',
+    'Flechas: apagar incendios (los reales y los de npm)',
   ],
   startButton: 'Jugar',
   replayButton: 'Jugar de nuevo',
-  agentReady: '¡LISTO!',
+  agentReady: '¡MERGEAME!',
   stations: {
     notebook: 'Notebook',
     agent: 'Agente IA',
@@ -48,32 +48,34 @@ export const TEXTS: {
     englishNotes: 'Apuntes de inglés',
     frameworkNotes: 'Apuntes del framework',
   },
+  // A card fits 3 lines of 11 characters, so no word can be longer than that.
   tasks: {
-    clientBug: 'Bug del cliente',
-    sideFeature: 'Feature del proyecto propio',
-    englishInterview: 'Entrevista en inglés',
-    spanishInterview: 'Entrevista en español',
-    techTest: 'Prueba técnica',
-    jobApplication: 'Postularte',
+    clientBug: '"Es un toque"',
+    sideFeature: 'Otra app de tareas',
+    englishInterview: 'English B2 (mentira)',
+    spanishInterview: '¿Dónde te ves en 5 años?',
+    techTest: 'Challenge de 2 horas (son 8)',
+    jobApplication: 'Junior con 10 años de exp.',
   },
   incidents: {
-    fire: '¡Se te prendió fuego la notebook, crack!',
-    npmVuln: 'Vulnerabilidad en un paquete de npm',
-    hallucination: 'El agente alucinó y rompió todo',
+    fire: 'Abriste Docker y Chrome a la vez. Fuego.',
+    npmVuln: 'npm audit fix --force (que Dios nos ayude)',
+    // The agents stand 64 px apart: past 13 characters per line, two neighbors' texts overlap.
+    hallucination: '"¡Tenés\nrazón! Borré\nproducción."',
   },
   results: {
     title: 'Se terminó la jornada',
     completed: 'Tareas completadas',
-    expired: 'Tareas vencidas',
+    expired: 'Quedaron para el próximo sprint',
     incidents: 'Incidentes resueltos',
     best: 'Tu mejor puntaje',
     newRecord: '¡Nuevo récord!',
     starsLabel: 'de 3 estrellas',
     byStars: [
-      'Te quedaste sin laburo. Probá de nuevo.',
-      'Zafaste, pero el cliente no está contento.',
-      'Bien ahí, te dieron el visto bueno.',
-      '¡Te contrataron! Con aumento y todo.',
+      '"Por el momento avanzamos con otros perfiles."',
+      'Compiló. Con 214 warnings, pero compiló.',
+      'LGTM. Nadie lo leyó, pero LGTM.',
+      'Deployaste un viernes y no explotó nada. Leyenda.',
     ],
   },
 };
