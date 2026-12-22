@@ -56,8 +56,8 @@ export function createPlayer(scene: Scene, x: number, y: number) {
   };
   scene.events.once(Scenes.Events.SHUTDOWN, stopListening);
   scene.events.once(Scenes.Events.DESTROY, stopListening);
-  const held = scene.add.text(x, y, '', { fontSize: '10px' }).setOrigin(0.5, 1);
-  const coffee = scene.add.text(x, y, ICONS.coffee, { fontSize: '7px' }).setOrigin(0, 1).setVisible(false);
+  const held = scene.add.image(x, y, ICONS.prompt).setOrigin(0.5, 1).setVisible(false);
+  const coffee = scene.add.image(x, y, ICONS.coffee).setOrigin(0, 1).setVisible(false);
 
   return {
     sprite,
@@ -90,9 +90,10 @@ export function createPlayer(scene: Scene, x: number, y: number) {
     respawn(): void {
       body.reset(x, y);
     },
-    /** Above the dev: the icon of what they hold, and a small coffee while the buff lasts. */
+    /** Above the dev: the icon of what they hold, and a coffee while the buff lasts. */
     render(heldIcon: string | null, buffed: boolean): void {
-      held.setText(heldIcon ?? '').setPosition(sprite.x, sprite.y - 14);
+      held.setVisible(heldIcon !== null).setPosition(sprite.x, sprite.y - 14);
+      if (heldIcon !== null) held.setTexture(heldIcon);
       coffee.setVisible(buffed).setPosition(sprite.x + 7, sprite.y - 14);
     },
   };

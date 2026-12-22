@@ -16,6 +16,11 @@ test('game boots and a round runs', async ({ page }) => {
   await expect(clock).toHaveText('5:00');
   // A round starts with two tasks, one card each.
   await expect(page.getByRole('listitem')).toHaveCount(2);
+  // The steps are drawn with images, and they loaded: a broken one measures 0.
+  await expect(async () => {
+    const widths = await page.locator('.card-steps img').evaluateAll((imgs) => imgs.map((img) => (img as HTMLImageElement).naturalWidth));
+    expect(new Set(widths)).toEqual(new Set([16]));
+  }).toPass({ timeout: 5000 });
   // The clock must count down: after ~2 s it shows 4:58 or less.
   await expect(async () => {
     const [minutes = 0, seconds = 0] = (await clock.innerText()).split(':').map(Number);

@@ -122,6 +122,14 @@ body {
   font-size: 3.6cqh;
 }
 
+/* 16 px of the 360 the canvas is tall: the same pixel size as the world. */
+.card-steps img {
+  display: block;
+  width: calc(16 / 360 * 100cqh);
+  height: calc(16 / 360 * 100cqh);
+  image-rendering: pixelated;
+}
+
 .card-steps span {
   position: relative;
   padding: 0.3cqh;
@@ -144,18 +152,17 @@ body {
   border-color: #d9480f;
 }
 
-/* Faded through the color and not the opacity, which would fade the check mark too. */
-.card-steps .done {
-  color: rgb(29 29 43 / 0.35);
+/* Only the image fades, not the whole step, which would fade the check mark too. */
+.card-steps .done img {
+  opacity: 0.35;
 }
 
 .card-steps .done::after {
-  content: '✓';
+  content: '';
   position: absolute;
-  right: 0;
-  bottom: -0.5cqh;
-  color: #2b8a3e;
-  font-weight: bold;
+  inset: 0;
+  background: url('/assets/icons/check.png') center / calc(16 / 360 * 100cqh) no-repeat;
+  image-rendering: pixelated;
 }
 
 .card-time {

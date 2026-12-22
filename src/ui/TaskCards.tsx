@@ -14,7 +14,7 @@ export function TaskCards({ tasks }: { tasks: TaskView[] }) {
           <div className="card-steps">
             {cardSteps(RECIPES[task.kind], task.stepIndex).map((step, n) => (
               <span key={n} className={step.done ? 'done' : step.current ? 'current' : ''}>
-                {step.icon}
+                <img src={step.icon} alt="" />
               </span>
             ))}
           </div>
