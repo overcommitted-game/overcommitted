@@ -2,6 +2,7 @@ import type { Scene } from 'phaser';
 import type { GameSnapshot, StationView } from '../core/types';
 import { ICONS } from '../data/icons';
 import { TEXTS } from '../data/texts';
+import { worldText } from './worldText';
 
 /** What a station shows on top: a progress bar, the ready sign, the icon of its item, its incident. */
 export function stationOverlay(view: StationView): {
@@ -32,21 +33,10 @@ export function createStationViews(scene: Scene, rects: Array<{ id: string; x: n
         id,
         {
           alarm: scene.add.rectangle(x, y, w, h, 0xd7263d, 0.6).setOrigin(0).setVisible(false),
-          incident: scene.add
-            .text(center, y - 2, '', {
-              fontFamily: 'monospace',
-              fontSize: '8px',
-              color: '#ff6b6b',
-              align: 'center',
-              wordWrap: { width: 110 },
-            })
-            .setOrigin(0.5, 1),
+          incident: worldText(scene, center, y - 2, 'above incident'),
           barBack: scene.add.rectangle(x, y - 5, w, 3, 0x1d1d2b).setOrigin(0).setVisible(false),
           bar: scene.add.rectangle(x, y - 5, w, 3, 0x7ed957).setOrigin(0).setVisible(false),
-          ready: scene.add
-            .text(center, y - 4, TEXTS.agentReady, { fontFamily: 'monospace', fontSize: '8px', color: '#ffd23f' })
-            .setOrigin(0.5)
-            .setVisible(false),
+          ready: worldText(scene, center, y - 4, 'center ready', TEXTS.agentReady).setVisible(false),
           icon: scene.add.image(center, y - 9, ICONS.prompt).setOrigin(0.5, 1).setVisible(false),
         },
       ];
@@ -61,7 +51,8 @@ export function createStationViews(scene: Scene, rects: Array<{ id: string; x: n
         if (view === undefined) continue;
         const { bar, ready, icon, incident } = stationOverlay(station);
         view.alarm.setVisible(incident !== null);
-        view.incident.setText(incident ?? '');
+        // Only when it changes: this runs every frame, and the browser would lay the text out again each time.
+        if (view.incident.node.textContent !== (incident ?? '')) view.incident.node.textContent = incident;
         view.barBack.setVisible(bar !== null);
         view.bar.setVisible(bar !== null).setScale(bar ?? 0, 1);
         view.ready.setVisible(ready && blinkOn);

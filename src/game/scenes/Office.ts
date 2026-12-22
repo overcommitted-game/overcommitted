@@ -12,6 +12,7 @@ import { findStationInRange } from '../interaction';
 import { HUD_ROWS, INTERACT_RANGE_PX, PLAYER_SPAWN, STATION_LAYOUT, STATIONS, TILE, WORLD_TILES } from '../layout';
 import { createPlayer, loadPlayerArt } from '../player';
 import { createStationViews } from '../stationViews';
+import { worldText } from '../worldText';
 
 export class Office extends Scene {
   private round: Round | null = null;
@@ -57,9 +58,7 @@ export class Office extends Scene {
       const view = this.add.rectangle(x, y, w, h).setOrigin(0).setStrokeStyle(1, 0xffffff);
       view.isStroked = false;
       this.physics.add.existing(view, true);
-      this.add
-        .text(x + w / 2, y + h + 1, TEXTS.stations[s.type], { fontFamily: 'monospace', fontSize: '8px', color: '#ffffff' })
-        .setOrigin(0.5, 0);
+      worldText(this, x + w / 2, y + h + 1, 'below', TEXTS.stations[s.type]);
       return { id: s.id, x, y, w, h, view };
     });
     this.views = createStationViews(this, this.stations);

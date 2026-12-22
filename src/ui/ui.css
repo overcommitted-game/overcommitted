@@ -23,6 +23,48 @@ body {
   line-height: 1.5;
 }
 
+/* The signs in the world (worldText.ts), in px of the 640×360 canvas: Phaser scales their container with it. */
+.world-text {
+  width: max-content;
+  color: #fff;
+  font-family: monospace;
+  font-size: 8px;
+  line-height: 1;
+  text-align: center;
+  white-space: pre-line;
+  /* A dark outline: the signs go over the furniture and the checkered floor. */
+  text-shadow:
+    0 0.5px #0c0c14,
+    0.5px 0 #0c0c14,
+    0 -0.5px #0c0c14,
+    -0.5px 0 #0c0c14;
+}
+
+.world-text.below {
+  translate: -50% 0;
+}
+
+.world-text.above {
+  translate: -50% -100%;
+}
+
+.world-text.center {
+  translate: -50% -50%;
+}
+
+.world-text.incident {
+  max-width: 110px;
+  color: #ff8f8f;
+}
+
+.world-text.ready {
+  color: #ffd23f;
+}
+
+.world-text.arrow {
+  font-family: 'Press Start 2P', monospace;
+}
+
 /* Start and results: over the whole game, which keeps running behind. */
 .screen {
   position: fixed;

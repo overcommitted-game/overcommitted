@@ -38,6 +38,12 @@ test('start screen shows the saved best score', async ({ page }) => {
   await expect(page.getByText('Tu mejor puntaje: 420')).toBeVisible();
 });
 
+test('the signs in the world are text, not stretched canvas pixels', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Cafetera')).toBeVisible();
+  await expect(page.getByText('Agente IA')).toHaveCount(3);
+});
+
 test('the interface uses the pixel font', async ({ page }) => {
   await page.goto('/');
   const loadedFonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family));
