@@ -29,6 +29,7 @@ export class Office extends Scene {
     // The sheet's frames come from our own data, not from a JSON file next to it.
     const frames = Object.entries(OFFICE_FRAMES).map(([filename, [x, y, w, h]]) => ({ filename, frame: { x, y, w, h } }));
     this.load.atlas('office', 'assets/pixel-office/pixel-office-assets.png', { frames });
+    for (const path of Object.values(ICONS)) this.load.image(path, path);
   }
 
   create(): void {

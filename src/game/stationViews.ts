@@ -47,7 +47,7 @@ export function createStationViews(scene: Scene, rects: Array<{ id: string; x: n
             .text(center, y - 4, TEXTS.agentReady, { fontFamily: 'monospace', fontSize: '8px', color: '#ffd23f' })
             .setOrigin(0.5)
             .setVisible(false),
-          icon: scene.add.text(center, y - 9, '', { fontSize: '10px' }).setOrigin(0.5, 1),
+          icon: scene.add.image(center, y - 9, ICONS.prompt).setOrigin(0.5, 1).setVisible(false),
         },
       ];
     }),
@@ -65,7 +65,8 @@ export function createStationViews(scene: Scene, rects: Array<{ id: string; x: n
         view.barBack.setVisible(bar !== null);
         view.bar.setVisible(bar !== null).setScale(bar ?? 0, 1);
         view.ready.setVisible(ready && blinkOn);
-        view.icon.setText(icon ?? '');
+        view.icon.setVisible(icon !== null);
+        if (icon !== null) view.icon.setTexture(icon);
       }
     },
   };
