@@ -20,7 +20,9 @@ export function ResultsScreen({
       <p className="results-score">{score}</p>
       {/* A screen reader would spell out each star symbol; the label says it in words. */}
       <p className="results-stars" role="img" aria-label={`${String(stars)} ${TEXTS.results.starsLabel}`}>
-        {'★'.repeat(stars) + '☆'.repeat(3 - stars)}
+        {/* The font's hollow star looks almost like the full one, so the missing stars are faded instead. */}
+        {'★'.repeat(stars)}
+        <span>{'★'.repeat(3 - stars)}</span>
       </p>
       <p>{TEXTS.results.byStars[stars]}</p>
       <ul>
